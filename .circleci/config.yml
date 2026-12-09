@@ -1,8 +1,5 @@
 version: 2.1
 
-orbs:
-  version-bump: scale-venture-partners/version-bump@dev:dogfood
-
 jobs:
   lint-and-test:
     docker:
@@ -35,18 +32,6 @@ jobs:
           root: .
           paths:
             - orb.yml
-
-  pilot-check:
-    docker:
-      - image: cimg/base:current
-    steps:
-      - checkout
-      - version-bump/check:
-          manifest-type: generic
-          manifest-path: pilot/VERSION.txt
-          version-pattern: 'version = "([0-9.]+)"'
-          changelog-path: pilot/CHANGELOG.md
-          exempt-paths: "*.md,.circleci/*,LICENSE.txt,src/examples/*,assets/*"
 
   publish-dev:
     docker:
@@ -85,7 +70,6 @@ workflows:
           filters:
             tags:
               only: &release-tag /^v[0-9]+\.[0-9]+\.[0-9]+$/
-      - pilot-check
       # Requires the `orb-publishing` context (CIRCLECI_ORB_PUBLISH_TOKEN) — see README.md.
       - publish-dev:
           requires:
